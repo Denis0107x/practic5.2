@@ -1,0 +1,19 @@
+test_failed_job_can_be_retried_with_same_id (tests.test_incidents.DataBridgeIncidentTests.test_failed_job_can_be_retried_with_same_id) ... FAIL
+
+======================================================================
+FAIL: test_failed_job_can_be_retried_with_same_id (tests.test_incidents.DataBridgeIncidentTests.test_failed_job_can_be_retried_with_same_id)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/tmp/tmp.XBeppqpYzQ/tests/test_incidents.py", line 38, in test_failed_job_can_be_retried_with_same_id
+    self.assertEqual(second.status, "SUCCESS")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 'SKIPPED' != 'SUCCESS'
+- SKIPPED
++ SUCCESS
+
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (failures=1)
+exit_code=1

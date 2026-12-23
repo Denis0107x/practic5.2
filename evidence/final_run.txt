@@ -1,0 +1,3 @@
+ImportResult(status='PARTIAL', imported=2, errors=(RowError(line_number=2, reason='value must be an integer'),))
+line 2: value must be an integer
+{'count': 2, 'total': 40}

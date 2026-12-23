@@ -1,0 +1,16 @@
+test_actual_shift_file_reports_the_bad_second_row (test_incidents.DataBridgeIncidentTests.test_actual_shift_file_reports_the_bad_second_row) ... ok
+test_blank_and_negative_rows_have_line_diagnostics (test_incidents.DataBridgeIncidentTests.test_blank_and_negative_rows_have_line_diagnostics) ... ok
+test_completed_job_is_still_skipped (test_incidents.DataBridgeIncidentTests.test_completed_job_is_still_skipped) ... ok
+test_conflicting_duplicate_is_reported_and_original_is_preserved (test_incidents.DataBridgeIncidentTests.test_conflicting_duplicate_is_reported_and_original_is_preserved) ... ok
+test_duplicate_inside_one_batch_is_idempotent (test_incidents.DataBridgeIncidentTests.test_duplicate_inside_one_batch_is_idempotent) ... ok
+test_exact_duplicate_does_not_increase_summary (test_incidents.DataBridgeIncidentTests.test_exact_duplicate_does_not_increase_summary) ... ok
+test_failed_job_can_be_retried_with_same_id (test_incidents.DataBridgeIncidentTests.test_failed_job_can_be_retried_with_same_id) ... ok
+test_invalid_source_row_is_reported_not_silently_dropped (test_incidents.DataBridgeIncidentTests.test_invalid_source_row_is_reported_not_silently_dropped) ... ok
+test_import (test_smoke.ImportTests.test_import) ... ok
+test_repeat (test_smoke.ImportTests.test_repeat) ... ok
+test_separate_sources (test_smoke.ImportTests.test_separate_sources) ... ok
+
+----------------------------------------------------------------------
+Ran 11 tests in 0.001s
+
+OK
