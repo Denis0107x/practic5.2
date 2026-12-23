@@ -1,4 +1,5 @@
 import unittest
+from pathlib import Path
 
 from databridge.app import Application
 
@@ -43,6 +44,22 @@ class DataBridgeIncidentTests(unittest.TestCase):
         self.assertEqual(first.status, "SUCCESS")
         self.assertEqual(second.status, "SKIPPED")
         self.assertEqual(self.app.analytics.summary("station-a"), {"count": 1, "total": 10})
+
+    def test_actual_shift_file_reports_the_bad_second_row(self):
+        lines = Path("data/shift.csv").read_text(encoding="utf-8").splitlines()
+        result = self.app.runner.run("J17", "station-a", lines)
+        self.assertEqual(result.status, "PARTIAL")
+        self.assertEqual(result.imported, 2)
+        self.assertEqual([(e.line_number, e.reason) for e in result.errors],
+                         [(2, "value must be an integer")])
+        self.assertEqual(self.app.analytics.summary("station-a"),
+                         {"count": 2, "total": 40})
+
+    def test_duplicate_inside_one_batch_is_idempotent(self):
+        result = self.app.runner.run("J-batch", "station-a", ["A,10", "A,10"])
+        self.assertEqual((result.status, result.imported), ("SUCCESS", 1))
+        self.assertEqual(self.app.analytics.summary("station-a"),
+                         {"count": 1, "total": 10})
 
     def test_blank_and_negative_rows_have_line_diagnostics(self):
         result = self.app.runner.run("J-invalid", "station-a", [",10", "B,-2"])

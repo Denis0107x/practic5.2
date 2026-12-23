@@ -5,11 +5,10 @@ class JobRegistry:
     def __init__(self):
         self._completed = set()
 
-    def register(self, job_id):
-        # An unfinished job remains eligible for retry under the same ID.
-        return job_id not in self._completed
+    def is_completed(self, job_id):
+        return job_id in self._completed
 
-    def complete(self, job_id):
+    def mark_completed(self, job_id):
         self._completed.add(job_id)
 
 
@@ -19,10 +18,13 @@ class JobRunner:
         self.importer = importer
 
     def run(self, job_id, source, lines):
-        if not self.registry.register(job_id):
+        if self.registry.is_completed(job_id):
             return ImportResult("SKIPPED", 0)
 
         result = self.importer.load(source, lines)
+        # A partial/failed run is deliberately not finalized: the operator may
+        # correct input and retry the same job_id. Successfully stored rows are
+        # safe on retry because ReadingStore is idempotent by natural key.
         if result.status == "SUCCESS":
-            self.registry.complete(job_id)
+            self.registry.mark_completed(job_id)
         return result
